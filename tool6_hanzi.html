@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>漢字部件拆解與字源記憶卡生成器</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .tianzige {
+      width: 96px; height: 96px; border: 2px solid #dc2626; position: relative;
+      display: flex; align-items: center; justify-content: center; font-size: 56px; font-family: "DFKai-SB", "BiauKai", serif;
+    }
+    .tianzige::before { content: ""; position: absolute; top: 50%; left: 0; right: 0; border-top: 1px dashed #fca5a5; }
+    .tianzige::after { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; border-left: 1px dashed #fca5a5; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 p-4 md:p-8">
+  <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8">
+    <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-6 border-b border-slate-100">
+      <div>
+        <span class="text-xs font-bold text-amber-600 uppercase tracking-wider">進階決勝自創 A｜解決非漢字圈痛點</span>
+        <h1 class="text-2xl font-bold text-slate-900">🀄 漢字部件拆解與字源記憶卡生成器</h1>
+      </div>
+      <a href="./index.html" class="px-3 py-1.5 text-xs font-medium bg-slate-100 text-slate-600 rounded-lg hover:bg-slate-200">
+        ← 返回首頁
+      </a>
+    </div>
+
+    <div class="flex flex-wrap gap-2 mb-4">
+      <span class="text-xs text-slate-500 self-center">快速體驗內建字庫：</span>
+      <button onclick="selectChar('休')" class="px-2.5 py-1 bg-amber-50 text-amber-800 border border-amber-200 rounded text-xs font-bold">休</button>
+      <button onclick="selectChar('請')" class="px-2.5 py-1 bg-amber-50 text-amber-800 border border-amber-200 rounded text-xs font-bold">請</button>
+      <button onclick="selectChar('好')" class="px-2.5 py-1 bg-amber-50 text-amber-800 border border-amber-200 rounded text-xs font-bold">好</button>
+      <button onclick="selectChar('明')" class="px-2.5 py-1 bg-amber-50 text-amber-800 border border-amber-200 rounded text-xs font-bold">明</button>
+      <button onclick="selectChar('買')" class="px-2.5 py-1 bg-amber-50 text-amber-800 border border-amber-200 rounded text-xs font-bold">買</button>
+    </div>
+
+    <div class="flex gap-3 mb-6">
+      <input id="charInput" type="text" maxlength="1" value="請" placeholder="輸入單一漢字" class="w-32 text-center text-2xl font-bold border border-slate-300 rounded-lg py-2" />
+      <button onclick="analyzeChar()" class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-lg px-6">
+        🔍 拆解部件與生成記憶卡
+      </button>
+    </div>
+
+    <div id="cardResult" class="border border-slate-200 rounded-2xl p-6 bg-slate-50">
+      <!-- 由 JS 渲染 -->
+    </div>
+  </div>
+
+  <script>
+    const hanziDB = {
+      "休": {
+        pinyin: "xiū", structure: "左右結構（會意字）",
+        formula: "亻（人） + 木（樹木） = 休",
+        meaning: "一個人靠在樹旁休息，引申為「休息、停止」。",
+        family: ["體（人體）", "作（工作）", "住（居住）"],
+        mnemonic: "Imagine a person (亻) leaning against a tree (木) to take a rest."
+      },
+      "請": {
+        pinyin: "qǐng", structure: "左右結構（形聲字：左形右聲）",
+        formula: "言（說話，表義） + 青（qīng，表音） = 請",
+        meaning: "用禮貌的言語請求別人，引申為「禮貌請求、邀請」。",
+        family: ["清（清水，水部）", "晴（晴天，日部）", "情（心情，心部）"],
+        mnemonic: "Words (言) + sound 'qing' (青) = politely asking (Please)."
+      },
+      "好": {
+        pinyin: "hǎo", structure: "左右結構（會意字）",
+        formula: "女（母親） + 子（孩子） = 好",
+        meaning: "母親抱著孩子，象徵幸福美好。",
+        family: ["媽（媽媽）", "姐（姐姐）", "妹（妹妹）"],
+        mnemonic: "A mother (女) with her child (子) represents goodness and love."
+      },
+      "明": {
+        pinyin: "míng", structure: "左右結構（會意字）",
+        formula: "日（太陽） + 月（月亮） = 明",
+        meaning: "太陽與月亮同時照耀，表示「明亮、清楚、明天」。",
+        family: ["早（早晨）", "時（時間）", "晚（晚上）"],
+        mnemonic: "The sun (日) and the moon (月) together bring bright light."
+      },
+      "買": {
+        pinyin: "mǎi", structure: "上下結構（會意字）",
+        formula: "网（網袋） + 貝（古代貝殼貨幣） = 買",
+        meaning: "拿著貝殼貨幣去裝東西回來，即「購買」。上方加「十（出）」即為「賣」。",
+        family: ["賣（賣東西）", "貴（昂貴）", "費（費用）"],
+        mnemonic: "Using shell money (貝) to fill your net bag (罒) = to buy."
+      }
+    };
+
+    function selectChar(ch) {
+      document.getElementById('charInput').value = ch;
+      analyzeChar();
+    }
+
+    function analyzeChar() {
+      const ch = document.getElementById('charInput').value.trim();
+      if (!ch) return;
+
+      const data = hanziDB[ch] || {
+        pinyin: "（可搭配字典查詢）",
+        structure: "複合結構漢字",
+        formula: `目標漢字【${ch}】＝ 核心義符（部首） ＋ 聲旁／構件`,
+        meaning: `引導學生先辨識「${ch}」的部首語義範疇，避免將整字視為無意義線條死背。`,
+        family: ["建議延伸同部首或同聲旁字族進行對比教學"],
+        mnemonic: `Break "${ch}" into radical + component chunks rather than stroke-by-stroke memorization.`
+      };
+
+      document.getElementById('cardResult').innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
+          <div class="flex flex-col items-center bg-white p-6 rounded-xl border border-slate-200">
+            <div class="text-sm font-bold text-indigo-600 mb-2">${data.pinyin}</div>
+            <div class="tianzige mb-3">${ch}</div>
+            <div class="flex gap-2">
+              <div class="tianzige !w-12 !h-12 !text-2xl text-slate-300">${ch}</div>
+              <div class="tianzige !w-12 !h-12 !text-2xl text-slate-200">${ch}</div>
+              <div class="tianzige !w-12 !h-12 !text-2xl text-transparent"></div>
+            </div>
+            <span class="text-[11px] text-slate-400 mt-2">標準田字格描紅練習區</span>
+          </div>
+
+          <div class="md:col-span-2 space-y-3">
+            <span class="inline-block bg-indigo-100 text-indigo-800 text-xs font-bold px-2.5 py-1 rounded">${data.structure}</span>
+            <div class="bg-white p-3.5 rounded-xl border border-slate-200">
+              <div class="text-xs text-slate-500 font-bold mb-1">🧩 部件拆解公式</div>
+              <div class="text-lg font-bold text-slate-900">${data.formula}</div>
+            </div>
+            <div class="bg-white p-3.5 rounded-xl border border-slate-200">
+              <div class="text-xs text-slate-500 font-bold mb-1">💡 字源與英語記憶口訣</div>
+              <p class="text-sm text-slate-700 mb-1">${data.meaning}</p>
+              <p class="text-xs text-indigo-600 italic">${data.mnemonic}</p>
+            </div>
+            <div class="bg-white p-3.5 rounded-xl border border-slate-200">
+              <div class="text-xs text-slate-500 font-bold mb-1">🔗 同聲旁／同部首字族擴展</div>
+              <div class="flex flex-wrap gap-2 mt-1">
+                ${data.family.map(f => `<span class="bg-emerald-50 text-emerald-800 border border-emerald-200 px-2.5 py-0.5 rounded text-xs font-medium">${f}</span>`).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    analyzeChar();
+  </script>
+</body>
+</html>

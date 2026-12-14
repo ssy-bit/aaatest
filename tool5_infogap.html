@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Information Gap 資訊差工作單生成器</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @media print {
+      .no-print { display: none !important; }
+      body { background: white; padding: 0; }
+      .print-sheet { box-shadow: none !important; border: 2px solid #000 !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 p-4 md:p-8">
+  <div class="max-w-5xl mx-auto">
+    <!-- 控制面板（列印時自動隱藏） -->
+    <div class="no-print bg-white rounded-2xl shadow-sm border border-slate-200 p-6 mb-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100">
+        <div>
+          <span class="text-xs font-bold text-indigo-600 uppercase tracking-wider">基礎必備工具 #5</span>
+          <h1 class="text-2xl font-bold text-slate-900">🧩 Information Gap（資訊差）工作單生成器</h1>
+        </div>
+        <a href="./index.html" class="px-3 py-1.5 text-xs font-medium bg-slate-100 text-slate-600 rounded-lg hover:bg-slate-200">
+          ← 返回首頁
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">選擇情境模板</label>
+          <select id="preset" onchange="applyPreset()" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+            <option value="weekend">情境一：朋友週末行程表（初級時間與活動）</option>
+            <option value="rent">情境二：台北租屋條件比對（中級房間與租金）</option>
+            <option value="restaurant">情境三：夜市人氣美食調查（初級口味與價格）</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">目標交際句型提示</label>
+          <input id="targetPattern" type="text" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+        </div>
+        <div class="flex items-end gap-2">
+          <button onclick="generateSheets()" class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2 px-4 rounded-lg text-sm">
+            ⚡ 重新隨機挖空
+          </button>
+          <button onclick="window.print()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2 px-4 rounded-lg text-sm">
+            🖨️ 列印學習單
+          </button>
+        </div>
+      </div>
+
+      <!-- 切換檢視分頁 -->
+      <div class="flex gap-2 pt-2">
+        <button onclick="switchTab('A')" id="tabA" class="tab-btn bg-indigo-600 text-white px-4 py-1.5 rounded-lg text-xs font-bold">Student A 學習單</button>
+        <button onclick="switchTab('B')" id="tabB" class="tab-btn bg-slate-100 text-slate-700 px-4 py-1.5 rounded-lg text-xs font-bold">Student B 學習單</button>
+        <button onclick="switchTab('KEY')" id="tabKEY" class="tab-btn bg-slate-100 text-slate-700 px-4 py-1.5 rounded-lg text-xs font-bold">教師完整解答卷</button>
+      </div>
+    </div>
+
+    <!-- 學習單預覽區 -->
+    <div id="sheetContainer" class="print-sheet bg-white rounded-2xl shadow-sm border border-slate-200 p-8">
+      <!-- 由 JS 渲染 -->
+    </div>
+  </div>
+
+  <script>
+    const presets = {
+      weekend: {
+        title: "任務活動：大家的週末行程表",
+        pattern: "請問【人名】【時間】要做什麼？／他去哪裡？",
+        headers: ["人物", "星期六上午", "星期六晚上", "星期日下午"],
+        rows: [
+          ["林老師", "去圖書館借書", "跟朋友吃火鍋", "在家改作業"],
+          ["大衛", "去陽明山爬山", "逛士林夜市", "看電影"],
+          ["美玲", "去超市買菜", "練吉他", "去咖啡廳看書"]
+        ]
+      },
+      rent: {
+        title: "任務活動：幫外籍生找理想的台北套房",
+        pattern: "請問【房型】一個月多少錢？／離捷運站近嗎？／有什麼設備？",
+        headers: ["物件名稱", "月租金", "交通距離", "房間設備"],
+        rows: [
+          ["師大溫馨雅房", "8,500 元", "走路到捷運站 5 分鐘", "有冷氣、書桌、共用洗衣機"],
+          ["公館獨立套房", "13,000 元", "公車站就在樓下", "有獨立衛浴、小冰箱、陽台"],
+          ["東區電梯公寓", "16,500 元", "捷運站出口 2 分鐘", "含水電網路、有廚房"]
+        ]
+      },
+      restaurant: {
+        title: "任務活動：台灣夜市必吃美食大調查",
+        pattern: "請問【美食名稱】一份多少錢？／味道怎麼樣？／在哪一攤？",
+        headers: ["美食名稱", "價格", "口味特色", "攤位位置"],
+        rows: [
+          ["珍珠奶茶", "55 元", "茶香濃、珍珠很 Q", "夜市入口第一攤"],
+          ["大腸包小腸", "70 元", "鹹香微辣、有蒜頭味", "廟口廣場左邊"],
+          ["芒果雪花冰", "120 元", "冰涼香甜、芒果很多", "十字路口轉角"]
+        ]
+      }
+    };
+
+    let currentData = null;
+    let maskMap = []; // true 表示 A 擁有、B 挖空；false 表示 B 擁有、A 挖空
+    let currentView = 'A';
+
+    function applyPreset() {
+      const key = document.getElementById('preset').value;
+      currentData = JSON.parse(JSON.stringify(presets[key]));
+      document.getElementById('targetPattern').value = currentData.pattern;
+      generateSheets();
+    }
+
+    function generateSheets() {
+      currentData.pattern = document.getElementById('targetPattern').value;
+      maskMap = currentData.rows.map((row, rIdx) =>
+        row.map((_, cIdx) => {
+          if (cIdx === 0) return 'BOTH';
+          return (rIdx + cIdx + Math.floor(Math.random() * 2)) % 2 === 0 ? 'A' : 'B';
+        })
+      );
+      renderSheet();
+    }
+
+    function switchTab(view) {
+      currentView = view;
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.classList.remove('bg-indigo-600', 'text-white');
+        b.classList.add('bg-slate-100', 'text-slate-700');
+      });
+      document.getElementById('tab' + view).classList.remove('bg-slate-100', 'text-slate-700');
+      document.getElementById('tab' + view).classList.add('bg-indigo-600', 'text-white');
+      renderSheet();
+    }
+
+    function renderSheet() {
+      const container = document.getElementById('sheetContainer');
+      const roleLabel = currentView === 'A' ? 'Student A 學習單（請向 B 同學提問補齊空格）' :
+                        currentView === 'B' ? 'Student B 學習單（請向 A 同學提問補齊空格）' :
+                        '教師完整解答卷（Answer Key）';
+
+      let tableRows = currentData.rows.map((row, rIdx) => {
+        const cells = row.map((cell, cIdx) => {
+          const owner = maskMap[rIdx][cIdx];
+          if (currentView === 'KEY' || owner === 'BOTH' || owner === currentView) {
+            return `<td class="border border-slate-300 p-3 text-sm font-medium">${cell}</td>`;
+          } else {
+            return `<td class="border border-slate-300 p-3 text-xs text-slate-400 bg-slate-50 italic">（ ？請提問紀錄 ）</td>`;
+          }
+        }).join('');
+        return `<tr>${cells}</tr>`;
+      }).join('');
+
+      container.innerHTML = `
+        <div class="flex justify-between items-center border-b-2 border-slate-800 pb-3 mb-4">
+          <div>
+            <span class="text-xs font-bold px-2 py-0.5 bg-slate-800 text-white rounded">${roleLabel}</span>
+            <h2 class="text-xl font-bold mt-2">${currentData.title}</h2>
+          </div>
+          <div class="text-xs text-slate-500 text-right">
+            姓名：_____________<br>日期：_____________
+          </div>
+        </div>
+        <div class="bg-amber-50 border-l-4 border-amber-500 p-3 mb-5 text-sm">
+          <span class="font-bold text-amber-900">🗣️ 參考提問句型：</span>
+          <span class="text-amber-800">${currentData.pattern}</span>
+        </div>
+        <table class="w-full border-collapse border border-slate-300 text-left">
+          <thead>
+            <tr class="bg-slate-100">
+              ${currentData.headers.map(h => `<th class="border border-slate-300 p-3 text-sm font-bold">${h}</th>`).join('')}
+            </tr>
+          </thead>
+          <tbody>${tableRows}</tbody>
+        </table>
+      `;
+    }
+
+    applyPreset();
+  </script>
+</body>
+</html>

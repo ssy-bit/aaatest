@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>生詞示意表徵圖／影片生成器</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 p-4 md:p-8">
+  <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8">
+    <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-6 border-b border-slate-100">
+      <div>
+        <span class="text-xs font-bold text-indigo-600 uppercase tracking-wider">基礎必備工具 #3</span>
+        <h1 class="text-2xl font-bold text-slate-900">🎨 生詞示意表徵圖／影片提示詞生成器</h1>
+      </div>
+      <div class="flex gap-2">
+        <button onclick="loadSample()" class="px-3 py-1.5 text-xs font-medium bg-amber-50 text-amber-700 border border-amber-200 rounded-lg hover:bg-amber-100">
+          ✨ 載入範例
+        </button>
+        <a href="./index.html" class="px-3 py-1.5 text-xs font-medium bg-slate-100 text-slate-600 rounded-lg hover:bg-slate-200">
+          ← 返回首頁
+        </a>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+      <div>
+        <label class="block text-sm font-semibold mb-1">目標生詞或近義詞對</label>
+        <input id="word" type="text" placeholder="例如：推 vs. 拉（或：狼吞虎嚥）" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+      </div>
+      <div>
+        <label class="block text-sm font-semibold mb-1">視覺畫面動作描述（中文）</label>
+        <input id="scene" type="text" placeholder="例如：一個人雙手向前用力推開一扇木門，箭頭向前" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+      </div>
+      <div>
+        <label class="block text-sm font-semibold mb-1">生成媒材類型</label>
+        <select id="mediaType" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+          <option value="image">靜態教學示意圖（Midjourney / Ideogram / Canva）</option>
+          <option value="video">動態動詞演示短片（Runway Gen-3 / Kling / Pika）</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-sm font-semibold mb-1">教學視覺風格</label>
+        <select id="style" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+          <option value="clean flat vector educational illustration, isolated on pure white background, minimal clutter">扁平向量教學插畫（純白去背、零干擾）</option>
+          <option value="3D clay render cute character, soft studio lighting, solid pastel background">3D 黏土可愛模型（柔和棚拍光）</option>
+          <option value="realistic lifestyle photography in Taiwan street, natural daylight, clear focal subject">台灣真實生活寫實攝影</option>
+        </select>
+      </div>
+    </div>
+
+    <button onclick="generateVisual()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2.5 rounded-lg shadow-sm transition">
+      🎬 生成多模態視覺提示詞（含負面提示詞）
+    </button>
+
+    <div id="outputBox" class="hidden mt-6 space-y-4">
+      <div class="bg-slate-900 text-slate-100 p-4 rounded-xl">
+        <div class="flex justify-between items-center mb-2">
+          <span class="text-xs font-bold text-amber-400">1. AI 繪圖／影片英文提示詞（Prompt）：</span>
+          <button onclick="copyEl('enPrompt')" class="px-2.5 py-1 bg-indigo-600 text-white text-xs rounded">複製英文 Prompt</button>
+        </div>
+        <textarea id="enPrompt" rows="4" readonly class="w-full bg-slate-800 text-emerald-300 font-mono text-xs p-3 rounded-lg"></textarea>
+      </div>
+
+      <div class="bg-blue-50 border border-blue-200 p-4 rounded-xl text-sm text-blue-900">
+        <div class="font-bold mb-1">2. 華語課堂多模態教學建議（Dual Coding Theory）：</div>
+        <p id="pedagogyTip" class="text-xs leading-relaxed"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function loadSample() {
+      document.getElementById('word').value = "端（端盤子）vs. 扛（扛箱子）";
+      document.getElementById('scene').value = "左邊服務生雙手平托著一盤熱湯；右邊工人把一個大紙箱扛在肩膀上";
+    }
+
+    function generateVisual() {
+      const word = document.getElementById('word').value.trim();
+      const scene = document.getElementById('scene').value.trim();
+      const media = document.getElementById('mediaType').value;
+      const style = document.getElementById('style').value;
+
+      if (!word || !scene) { alert("請填寫生詞與畫面動作描述！"); return; }
+
+      let prompt = "";
+      if (media === "image") {
+        prompt = `Educational flashcard illustration showing the concept of "${word}": ${scene}. Style: ${style}. Clear body language, exaggerated readable action pose, high contrast, pedagogical visual aid --no text, watermark, signature, blurry background, extra limbs, cluttered details --ar 16:9`;
+      } else {
+        prompt = `[Camera: Static medium shot, eye-level, smooth 24fps] Educational action demonstration video for "${word}": ${scene}. Style: ${style}. Clear continuous movement from start to end, well-lit studio environment, zero camera shake, no text overlays, loopable pedagogical clip.`;
+      }
+
+      document.getElementById('enPrompt').value = prompt;
+      document.getElementById('pedagogyTip').innerText =
+        `針對「${word}」這類具高度動作性或易混淆的詞彙，建議在簡報中先隱藏漢字與拼音，僅展示此視覺表徵圖（或循環短片），引導學生用目標語描述動作（例如：「他怎麼拿東西？用雙手還是肩膀？」），透過雙重編碼理論（Dual Coding）建立「圖像→概念→語音」的直接連結，減少母語翻譯依賴。`;
+      document.getElementById('outputBox').classList.remove('hidden');
+    }
+
+    function copyEl(id) {
+      const el = document.getElementById(id);
+      el.select();
+      navigator.clipboard.writeText(el.value);
+      alert("已複製到剪貼簿！");
+    }
+  </script>
+</body>
+</html>

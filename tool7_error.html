@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>L2 偏誤預警與改錯練習卷生成器</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 p-4 md:p-8">
+  <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8">
+    <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-6 border-b border-slate-100">
+      <div>
+        <span class="text-xs font-bold text-amber-600 uppercase tracking-wider">進階決勝自創 B｜中介語偏誤分析</span>
+        <h1 class="text-2xl font-bold text-slate-900">🩺 L2 偏誤預警與「找錯練習卷」生成器</h1>
+      </div>
+      <a href="./index.html" class="px-3 py-1.5 text-xs font-medium bg-slate-100 text-slate-600 rounded-lg hover:bg-slate-200">
+        ← 返回首頁
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+      <div>
+        <label class="block text-sm font-semibold mb-1">選擇高頻偏誤語法類型</label>
+        <select id="errorType" onchange="renderErrorSheet()" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+          <option value="location">1. 處所狀語語序偏誤（受英語負遷移影響）</option>
+          <option value="separable">2. 離合詞賓語誤置（見面、幫忙、結婚）</option>
+          <option value="measure">3. 量詞與「二 vs. 兩」混用偏誤</option>
+          <option value="le">4. 動態助詞「了」的過度泛化</option>
+        </select>
+      </div>
+      <div class="flex items-end">
+        <label class="flex items-center gap-2 bg-amber-50 border border-amber-200 px-4 py-2 rounded-lg text-sm font-medium text-amber-900 cursor-pointer w-full">
+          <input type="checkbox" id="showAnswers" checked onchange="renderErrorSheet()">
+          顯示教師解析與正確答案（上課測驗時可取消勾選）
+        </label>
+      </div>
+    </div>
+
+    <div id="errorContent" class="space-y-6">
+      <!-- JS 渲染 -->
+    </div>
+  </div>
+
+  <script>
+    const errorBank = {
+      location: {
+        title: "處所狀語語序偏誤（Place Adverbial Word Order）",
+        diagnosis: "英語母語者習慣將地點放在句尾（S + V + O + at Place），導致在華語中造出「*我看書在圖書館」的偏誤句。華語規範語序為「主語 + 在 + 處所 + 動作」。",
+        items: [
+          { wrong: "*大衛喜歡喝咖啡在星巴克。", right: "大衛喜歡在星巴克喝咖啡。", tip: "「在＋地點」必須放在主要動詞「喝」之前。" },
+          { wrong: "*我們昨天吃牛肉麵在永康街。", right: "我們昨天在永康街吃牛肉麵。", tip: "時間詞（昨天）與地點詞（在永康街）皆須置於動詞前。" },
+          { wrong: "*老師寫漢字在黑板上。", right: "老師在黑板上寫漢字。（或：老師把漢字寫在黑板上。）", tip: "動作發生的處所應提前，或使用結果補語結構。" }
+        ]
+      },
+      separable: {
+        title: "離合詞直接帶賓語偏誤（Separable Verbs）",
+        diagnosis: "「見面、幫忙、結婚、唱歌」屬於動賓結構離合詞，後方不能直接加受詞（如 *見面他），必須透過介詞「跟／和」提前，或將受詞插入離合詞中間。",
+        items: [
+          { wrong: "*我明天下午要去機場見面我的朋友。", right: "我明天下午要去機場跟我的朋友見面。", tip: "使用「跟＋對象＋見面」。" },
+          { wrong: "*謝謝你今天幫忙我很多。", right: "謝謝你今天幫了我很多忙。", tip: "「幫忙」拆開，把「我、很多」放入中間。" },
+          { wrong: "*他去年結婚一個台灣女生。", right: "他去年跟一個台灣女生結婚了。", tip: "「結婚」不能直接帶賓語。" }
+        ]
+      },
+      measure: {
+        title: "量詞遺漏與「二／兩」混用偏誤",
+        diagnosis: "印歐語系可數名詞直接接數詞，學生常遺漏華語量詞；此外在量詞前應使用「兩」而非「二」。",
+        items: [
+          { wrong: "*我想買二杯珍珠奶茶。", right: "我想買兩杯珍珠奶茶。", tip: "量詞「杯」前面必須用「兩」。" },
+          { wrong: "*桌上有三書和一電腦。", right: "桌上有三本書和一台電腦。", tip: "數詞與名詞之間必須補上正確量詞。" },
+          { wrong: "*我家有四口人，我有二個妹妹。", right: "我家有四口人，我有兩個妹妹。", tip: "「二」用於序數（第二），數量統計用「兩」。" }
+        ]
+      },
+      le: {
+        title: "動態助詞「了」的過度泛化（Overgeneralization of 了）",
+        diagnosis: "學生常誤以為「了」等於英文過去式（Past Tense），因此在描述過去習慣或否定句中誤加「了」。",
+        items: [
+          { wrong: "*我去年每天都去了圖書館。", right: "我去年每天都去圖書館。", tip: "過去的經常性、習慣性動作（每天）不加「了」。" },
+          { wrong: "*昨天晚上我沒吃了晚飯。", right: "昨天晚上我沒吃晚飯。", tip: "否定過去動作應使用「沒（有）＋V」，不可與「了」並用。" },
+          { wrong: "*他小時候很喜歡了打籃球。", right: "他小時候很喜歡打籃球。", tip: "心理狀態動詞「喜歡」描述過去狀態時不加「了」。" }
+        ]
+      }
+    };
+
+    function renderErrorSheet() {
+      const key = document.getElementById('errorType').value;
+      const showAns = document.getElementById('showAnswers').checked;
+      const data = errorBank[key];
+
+      const itemsHTML = data.items.map((item, idx) => `
+        <div class="border border-slate-200 rounded-xl p-4 bg-white">
+          <div class="text-sm font-bold text-rose-600 mb-2">第 ${idx + 1} 題（病句）：${item.wrong}</div>
+          <div class="text-sm text-slate-600 mb-2">請改寫為正確句子：__________________________________________________</div>
+          ${showAns ? `
+            <div class="mt-2 pt-2 border-t border-slate-100 text-xs space-y-1">
+              <div class="text-emerald-700 font-bold">✅ 參考正句：${item.right}</div>
+              <div class="text-slate-500">💡 教師講解重點：${item.tip}</div>
+            </div>
+          ` : ''}
+        </div>
+      `).join('');
+
+      document.getElementById('errorContent').innerHTML = `
+        <div class="bg-indigo-50 border-l-4 border-indigo-600 p-4 rounded-r-xl">
+          <div class="text-xs font-bold text-indigo-800 uppercase mb-1">教師偏誤成因診斷（SLA Diagnosis）</div>
+          <h2 class="text-base font-bold text-slate-900 mb-1">${data.title}</h2>
+          <p class="text-sm text-slate-700 leading-relaxed">${data.diagnosis}</p>
+        </div>
+        <div class="space-y-3">
+          <h3 class="text-sm font-bold text-slate-700">📝 課堂改錯練習單（共 3 題）</h3>
+          ${itemsHTML}
+        </div>
+      `;
+    }
+
+    renderErrorSheet();
+  </script>
+</body>
+</html>

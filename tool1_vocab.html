@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>生詞簡報製作提示詞生成器</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 p-4 md:p-8">
+  <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8">
+    <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-6 border-b border-slate-100">
+      <div>
+        <span class="text-xs font-bold text-indigo-600 uppercase tracking-wider">基礎必備工具 #1</span>
+        <h1 class="text-2xl font-bold text-slate-900">🗂️ 生詞簡報製作提示詞生成器</h1>
+      </div>
+      <div class="flex gap-2">
+        <button onclick="loadSample()" class="px-3 py-1.5 text-xs font-medium bg-amber-50 text-amber-700 border border-amber-200 rounded-lg hover:bg-amber-100">
+          ✨ 載入範例
+        </button>
+        <a href="./index.html" class="px-3 py-1.5 text-xs font-medium bg-slate-100 text-slate-600 rounded-lg hover:bg-slate-200">
+          ← 返回首頁
+        </a>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+      <div>
+        <label class="block text-sm font-semibold mb-1">課程單元主題</label>
+        <input id="topic" type="text" placeholder="例如：第三課 台灣夜市美食" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+      </div>
+      <div>
+        <label class="block text-sm font-semibold mb-1">目標簡報 AI 工具</label>
+        <select id="aiTool" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+          <option value="Gamma.app（自動排版投影片）">Gamma.app（自動排版投影片）</option>
+          <option value="Canva Magic Design">Canva Magic Design</option>
+          <option value="ChatGPT / Claude（產出投影片大綱與講師講稿）">ChatGPT / Claude（投影片大綱與講稿）</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-sm font-semibold mb-1">學習者華語程度（TBCL 基準）</label>
+        <select id="level" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+          <option value="基礎級（TBCL 第1-2級，需附完整漢語拼音與英文翻譯）">基礎級（TBCL 第1-2級）</option>
+          <option value="進階級（TBCL 第3-4級，附拼音與簡明中文釋義）">進階級（TBCL 第3-4級）</option>
+          <option value="流利級（TBCL 第5-7級，全中文釋義與近義詞辨析）">流利級（TBCL 第5-7級）</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-sm font-semibold mb-1">學習者主要母語背景</label>
+        <select id="l1" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+          <option value="英語（English）">英語（English）</option>
+          <option value="日語（Japanese）">日語（Japanese）</option>
+          <option value="越南語（Vietnamese）">越南語（Vietnamese）</option>
+          <option value="韓語（Korean）">韓語（Korean）</option>
+          <option value="多語混合班（以英語作為媒介語）">多語混合班（英語媒介）</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="mb-5">
+      <label class="block text-sm font-semibold mb-1">本課生詞列表（每行一個生詞，可附詞性）</label>
+      <textarea id="vocabList" rows="5" placeholder="請輸入生詞，例如：&#10;熱鬧 (Vs)&#10;排隊 (V-sep)&#10;道地 (Vs)&#10;推薦 (V)" class="w-full border border-slate-300 rounded-lg p-3 text-sm"></textarea>
+    </div>
+
+    <button onclick="generatePrompt()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2.5 rounded-lg shadow-sm transition">
+      🚀 生成華語教學專用簡報提示詞
+    </button>
+
+    <div id="outputBox" class="hidden mt-6">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-sm font-bold text-slate-700">生成結果（可直接貼入 AI 工具）：</span>
+        <button onclick="copyText()" class="px-3 py-1 bg-emerald-600 text-white text-xs font-medium rounded hover:bg-emerald-700">
+          📋 一鍵複製提示詞
+        </button>
+      </div>
+      <textarea id="resultPrompt" rows="12" readonly class="w-full bg-slate-900 text-emerald-300 font-mono text-xs p-4 rounded-xl leading-relaxed"></textarea>
+    </div>
+  </div>
+
+  <script>
+    function loadSample() {
+      document.getElementById('topic').value = "第五課 週末去夜市吃小吃";
+      document.getElementById('vocabList').value = "熱鬧 (Vs)\n排隊 (V-sep)\n道地 (Vs)\n推薦 (V)\n口味 (N)";
+    }
+
+    function generatePrompt() {
+      const topic = document.getElementById('topic').value.trim() || "華語生活會話";
+      const aiTool = document.getElementById('aiTool').value;
+      const level = document.getElementById('level').value;
+      const l1 = document.getElementById('l1').value;
+      const vocabs = document.getElementById('vocabList').value.trim();
+
+      if (!vocabs) { alert("請先輸入至少一個生詞！"); return; }
+
+      const prompt = `你現在是一位資深的對外華語（TCSL）教材設計師。請為我設計一份適用於【${aiTool}】的生詞教學投影片大綱。
+
+【課程基本設定】
+- 單元主題：${topic}
+- 學生程度：${level}
+- 學生母語背景：${l1}
+- 目標生詞清單：
+${vocabs}
+
+【每張投影片必須包含的教學結構】
+1. **標題區**：繁體中文大字（標註正確漢語拼音）＋ 詞性標記。
+2. **語義對照**：提供精準的【${l1}】對應翻譯，若該詞在學生母語中容易產生「語義過度延伸或誤用」，請加註一行提醒。
+3. **高頻搭配詞（Collocations）**：列出 2 個台灣真實語境最常使用的搭配短語（例如：「排隊」→ 排長隊、排隊買票）。
+4. **情境例句**：撰寫 2 句符合【${level}】難度的生活化例句（避免超綱生詞），並附拼音。
+5. **視覺配圖建議（Visual Cue）**：為每張投影片提供具體的插畫或照片畫面描述，幫助視覺化理解詞義。
+6. **末頁綜合練習**：設計 1 頁「看圖猜詞」與 1 頁「情境造句接龍」互動活動。
+
+請以清晰的 Markdown 分頁格式（--- 分隔每一頁投影片）輸出，方便我直接匯入簡報工具。`;
+
+      document.getElementById('resultPrompt').value = prompt;
+      document.getElementById('outputBox').classList.remove('hidden');
+    }
+
+    function copyText() {
+      const el = document.getElementById('resultPrompt');
+      el.select();
+      navigator.clipboard.writeText(el.value);
+      alert("已複製到剪貼簿！");
+    }
+  </script>
+</body>
+</html>

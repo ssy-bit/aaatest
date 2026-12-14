@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>語法點簡報製作提示詞生成器</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 p-4 md:p-8">
+  <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8">
+    <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-6 border-b border-slate-100">
+      <div>
+        <span class="text-xs font-bold text-indigo-600 uppercase tracking-wider">基礎必備工具 #2</span>
+        <h1 class="text-2xl font-bold text-slate-900">📐 語法點簡報製作提示詞生成器</h1>
+      </div>
+      <div class="flex gap-2">
+        <button onclick="loadSample()" class="px-3 py-1.5 text-xs font-medium bg-amber-50 text-amber-700 border border-amber-200 rounded-lg hover:bg-amber-100">
+          ✨ 載入範例
+        </button>
+        <a href="./index.html" class="px-3 py-1.5 text-xs font-medium bg-slate-100 text-slate-600 rounded-lg hover:bg-slate-200">
+          ← 返回首頁
+        </a>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+      <div>
+        <label class="block text-sm font-semibold mb-1">目標語法點與句型結構</label>
+        <input id="grammarPoint" type="text" placeholder="例如：把字句（S + 把 + O + V + 結果/趨向）" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+      </div>
+      <div>
+        <label class="block text-sm font-semibold mb-1">教學對象程度</label>
+        <select id="level" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+          <option value="初級（TBCL 第1-2級）">初級（TBCL 第1-2級）</option>
+          <option value="中級（TBCL 第3-4級）">中級（TBCL 第3-4級）</option>
+          <option value="高級（TBCL 第5-7級）">高級（TBCL 第5-7級）</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="mb-4">
+      <label class="block text-sm font-semibold mb-1">語用功能與教學重點（選填）</label>
+      <input id="pragmatics" type="text" placeholder="例如：強調主語對特定受事者施加動作並產生位移或狀態改變" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+    </div>
+
+    <div class="mb-5">
+      <label class="block text-sm font-semibold mb-1">希望納入的教學法階段</label>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-2 text-xs">
+        <label class="flex items-center gap-1.5 bg-slate-50 p-2 rounded border"><input type="checkbox" checked value="1. 情境導入（Contextualization）" class="stage"> 情境導入</label>
+        <label class="flex items-center gap-1.5 bg-slate-50 p-2 rounded border"><input type="checkbox" checked value="2. 結構公式視覺化拆解（Form & Meaning）" class="stage"> 結構公式拆解</label>
+        <label class="flex items-center gap-1.5 bg-slate-50 p-2 rounded border"><input type="checkbox" checked value="3. 語用限制與 L2 常見偏誤對比（Error Contrast）" class="stage"> 語用限制與偏誤</label>
+        <label class="flex items-center gap-1.5 bg-slate-50 p-2 rounded border"><input type="checkbox" checked value="4. 機械性替換到交際性任務練習（Drills to Task）" class="stage"> 漸進式練習活動</label>
+      </div>
+    </div>
+
+    <button onclick="generatePrompt()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2.5 rounded-lg shadow-sm transition">
+      🚀 生成語法教學簡報提示詞
+    </button>
+
+    <div id="outputBox" class="hidden mt-6">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-sm font-bold text-slate-700">生成結果：</span>
+        <button onclick="copyText()" class="px-3 py-1 bg-emerald-600 text-white text-xs font-medium rounded hover:bg-emerald-700">
+          📋 一鍵複製提示詞
+        </button>
+      </div>
+      <textarea id="resultPrompt" rows="12" readonly class="w-full bg-slate-900 text-emerald-300 font-mono text-xs p-4 rounded-xl leading-relaxed"></textarea>
+    </div>
+  </div>
+
+  <script>
+    function loadSample() {
+      document.getElementById('grammarPoint').value = "連……都／也……（強調極端例子）";
+      document.getElementById('pragmatics').value = "表達出乎意料的程度，後方常接否定或極端情況";
+    }
+
+    function generatePrompt() {
+      const gp = document.getElementById('grammarPoint').value.trim();
+      const level = document.getElementById('level').value;
+      const prag = document.getElementById('pragmatics').value.trim() || "由系統自動歸納核心語用功能";
+      const stages = Array.from(document.querySelectorAll('.stage:checked')).map(el => el.value).join('\n- ');
+
+      if (!gp) { alert("請輸入目標語法點！"); return; }
+
+      const prompt = `你是一位專精「華語語法教學法（TCSL Grammar Pedagogy）」的教案設計師。請為我製作一份【${gp}】的教學簡報逐頁大綱（適合直接貼入 Gamma 或 Canva 生成投影片）。
+
+【教學對象】${level}
+【核心語用功能】${prag}
+
+【投影片必須涵蓋的教學階段】
+- ${stages}
+
+【具體設計要求】
+1. **情境導入頁**：設計一個貼近台灣生活的對話情境圖（含視覺畫面描述），自然引出目標句型，不要一開始就講語法規則。
+2. **公式視覺化頁**：用「顏色區塊標籤」拆解句型成分（例如：[主語] + 連 + [極端名詞/動詞] + 都/也 + [結果]），並提供 3 個由淺入深的例句（繁體中文＋漢語拼音）。
+3. **偏誤預警頁（打叉 vs. 打勾）**：列出外籍生最常犯的 2 個錯誤句型（標註 * 號），並用簡明語言說明修改原因。
+4. **課堂互動練習頁**：設計 1 組「替換練習（Substitution Drill）」與 1 個「雙人真實交際任務（Communicative Task）」。
+
+請使用繁體中文，以每頁投影片為單位清楚條列。`;
+
+      document.getElementById('resultPrompt').value = prompt;
+      document.getElementById('outputBox').classList.remove('hidden');
+    }
+
+    function copyText() {
+      const el = document.getElementById('resultPrompt');
+      el.select();
+      navigator.clipboard.writeText(el.value);
+      alert("已複製到剪貼簿！");
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 輔助華語備課系統 | TCSL Smart Prep Hub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Noto Sans TC', sans-serif; background-color: #f8fafc; }
+    .card-hover { transition: all 0.25s ease; }
+    .card-hover:hover { transform: translateY(-4px); box-shadow: 0 12px 24px -8px rgba(30, 58, 138, 0.15); }
+  </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+  <!-- 頂部導航列（嚴格無個人姓名與學號） -->
+  <header class="bg-gradient-to-r from-indigo-900 via-blue-900 to-slate-900 text-white py-12 px-6 shadow-md">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex flex-wrap items-center gap-2 mb-3">
+        <span class="bg-indigo-500/30 border border-indigo-400/40 text-indigo-100 text-xs font-medium px-3 py-1 rounded-full">
+          TCSL Digital Pedagogy System
+        </span>
+        <span class="bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-xs font-medium px-3 py-1 rounded-full">
+          8 大模組完整串接
+        </span>
+      </div>
+      <h1 class="text-3xl md:text-4xl font-bold tracking-tight mb-3">
+        華語文教學 AI 智慧備課導航系統
+      </h1>
+      <p class="text-slate-300 max-w-3xl text-sm md:text-base leading-relaxed">
+        整合「語料分級分析 $\rightarrow$ 多媒體簡報生成 $\rightarrow$ 任務型互動工作單 $\rightarrow$ L2 漢字與偏誤診斷」的一站式數位備課平台，減輕華語教師備課負擔並精準對接第二語言習得需求。
+      </p>
+    </div>
+  </header>
+
+  <!-- 分類篩選列 -->
+  <main class="max-w-6xl mx-auto px-6 py-10 flex-grow w-full">
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+      <div class="flex flex-wrap gap-2" id="filter-buttons">
+        <button onclick="filterTools('all')" class="filter-btn active bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm font-medium shadow-sm">
+          全部工具 (8)
+        </button>
+        <button onclick="filterTools('core')" class="filter-btn bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 px-4 py-2 rounded-lg text-sm font-medium">
+          基礎必備模組 (5)
+        </button>
+        <button onclick="filterTools('advanced')" class="filter-btn bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 px-4 py-2 rounded-lg text-sm font-medium">
+          進階決勝自創 (3)
+        </button>
+      </div>
+      <div class="text-xs text-slate-500">
+        架構：GitHub Pages (HTML/JS) + Streamlit Cloud (Python)
+      </div>
+    </div>
+
+    <!-- 工具卡片網格 -->
+    <div id="tools-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <!-- 由 JS 動態渲染 -->
+    </div>
+  </main>
+
+  <!-- 匿名頁尾 -->
+  <footer class="bg-slate-900 text-slate-400 py-6 px-6 text-center text-xs border-t border-slate-800">
+    <p>AI 輔助華語備課系統開發專題｜專為華語文教師設計的數位教學輔助工具集</p>
+  </footer>
+
+  <script>
+    // ★ 部署 Python 工具後，請將下方網址替換為你的 Streamlit Cloud 實際網址 ★
+    const STREAMLIT_URL = "https://share.streamlit.io/";
+
+    const tools = [
+      {
+        id: 1,
+        category: "core",
+        badge: "基礎必備 #1",
+        platform: "GitHub HTML",
+        title: "生詞簡報製作提示詞生成器",
+        desc: "輸入課文生詞、學生母語與程度，自動生成含拼音、詞性、搭配詞與情境例句的 Gamma/Canva 簡報提示詞。",
+        url: "./tool1_vocab.html",
+        icon: "🗂️"
+      },
+      {
+        id: 2,
+        category: "core",
+        badge: "基礎必備 #2",
+        platform: "GitHub HTML",
+        title: "語法點簡報製作提示詞生成器",
+        desc: "套用華語教學「情境導入→公式拆解→語用限制→交際練習」四階段，一鍵產出結構化語法教學投影片大綱。",
+        url: "./tool2_grammar.html",
+        icon: "📐"
+      },
+      {
+        id: 3,
+        category: "core",
+        badge: "基礎必備 #3",
+        platform: "GitHub HTML",
+        title: "生詞示意表徵圖／影片生成器",
+        desc: "針對抽象詞彙與近義動作詞（如推/拉），生成無干擾背景的 AI 繪圖（Midjourney）與短影片分鏡提示詞。",
+        url: "./tool3_visual.html",
+        icon: "🎨"
+      },
+      {
+        id: 4,
+        category: "core",
+        badge: "基礎必備 #4",
+        platform: "Streamlit Python",
+        title: "教材比對與國教院 TBCL 分級系統",
+        desc: "貼上課文或新聞語料，自動斷詞並比對臺灣華語文能力基準（TBCL 1-7級），計算 i+1 生詞覆蓋率並匯出報表。",
+        url: STREAMLIT_URL,
+        icon: "📊"
+      },
+      {
+        id: 5,
+        category: "core",
+        badge: "基礎必備 #5",
+        platform: "GitHub HTML",
+        title: "Information Gap 資訊差工作單生成器",
+        desc: "自動將對話或任務表格拆分為 Student A 與 Student B 互補學習單，支援一鍵列印與教師解答卷切換。",
+        url: "./tool5_infogap.html",
+        icon: "🧩"
+      },
+      {
+        id: 6,
+        category: "advanced",
+        badge: "進階自創 A",
+        platform: "GitHub HTML",
+        title: "漢字部件拆解與字源記憶卡生成器",
+        desc: "針對非漢字圈學習痛點，拆解形旁表義與聲旁表音結構，提供字族聯想口訣與標準田字格練習單。",
+        url: "./tool6_hanzi.html",
+        icon: "🀄"
+      },
+      {
+        id: 7,
+        category: "advanced",
+        badge: "進階自創 B",
+        platform: "GitHub HTML",
+        title: "L2 偏誤預警與改錯練習卷生成器",
+        desc: "根據學習者母語負遷移規律（語序、量詞、離合詞），預測高頻病句並自動產出「句子改錯」課堂測驗卷。",
+        url: "./tool7_error.html",
+        icon: "🩺"
+      },
+      {
+        id: 8,
+        category: "advanced",
+        badge: "進階自創 C",
+        platform: "GitHub HTML",
+        title: "台灣生活情境語用任務卡生成器",
+        desc: "模擬手搖飲、超商、看診等台灣真實場景，生成附帶在地口語詞彙、語用潛規則與突發狀況的角色扮演卡。",
+        url: "./tool8_pragmatics.html",
+        icon: "🧋"
+      }
+    ];
+
+    function renderTools(filter = 'all') {
+      const grid = document.getElementById('tools-grid');
+      grid.innerHTML = '';
+      const filtered = filter === 'all' ? tools : tools.filter(t => t.category === filter);
+
+      filtered.forEach(tool => {
+        const isCore = tool.category === 'core';
+        const badgeColor = isCore ? 'bg-blue-50 text-blue-700 border-blue-200' : 'bg-amber-50 text-amber-700 border-amber-200';
+        const platColor = tool.platform.includes('Python') ? 'bg-rose-50 text-rose-700' : 'bg-slate-100 text-slate-600';
+
+        grid.innerHTML += `
+          <a href="${tool.url}" target="_blank" rel="noopener noreferrer"
+             class="card-hover bg-white rounded-xl border border-slate-200 p-6 flex flex-col justify-between group">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-md border ${badgeColor}">
+                  ${tool.badge}
+                </span>
+                <span class="text-[11px] font-medium px-2 py-0.5 rounded ${platColor}">
+                  ${tool.platform}
+                </span>
+              </div>
+              <div class="text-3xl mb-3">${tool.icon}</div>
+              <h2 class="text-lg font-bold text-slate-900 group-hover:text-indigo-600 transition-colors mb-2">
+                ${tool.title}
+              </h2>
+              <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                ${tool.desc}
+              </p>
+            </div>
+            <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-sm font-semibold text-indigo-600">
+              <span>開啟備課工具</span>
+              <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
+            </div>
+          </a>
+        `;
+      });
+    }
+
+    function filterTools(type) {
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.remove('bg-indigo-600', 'text-white', 'shadow-sm');
+        btn.classList.add('bg-white', 'text-slate-600', 'border', 'border-slate-200');
+      });
+      event.target.classList.remove('bg-white', 'text-slate-600', 'border', 'border-slate-200');
+      event.target.classList.add('bg-indigo-600', 'text-white', 'shadow-sm');
+      renderTools(type);
+    }
+
+    renderTools();
+  </script>
+</body>
+</html>

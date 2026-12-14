@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>台灣生活情境語用任務卡生成器</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 p-4 md:p-8">
+  <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8">
+    <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-6 border-b border-slate-100">
+      <div>
+        <span class="text-xs font-bold text-amber-600 uppercase tracking-wider">進階決勝自創 C｜真實語境與跨文化交際</span>
+        <h1 class="text-2xl font-bold text-slate-900">🧋 台灣生活情境「語用任務卡」生成器</h1>
+      </div>
+      <a href="./index.html" class="px-3 py-1.5 text-xs font-medium bg-slate-100 text-slate-600 rounded-lg hover:bg-slate-200">
+        ← 返回首頁
+      </a>
+    </div>
+
+    <div class="mb-6">
+      <label class="block text-sm font-semibold mb-2">選擇台灣真實生活交際場景：</label>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
+        <button onclick="selectScene('boba')" class="scene-btn bg-indigo-600 text-white py-2 px-3 rounded-lg text-xs font-bold">🧋 手搖飲店點餐</button>
+        <button onclick="selectScene('cvs')" class="scene-btn bg-slate-100 text-slate-700 py-2 px-3 rounded-lg text-xs font-bold">🏪 便利商店結帳</button>
+        <button onclick="selectScene('clinic')" class="scene-btn bg-slate-100 text-slate-700 py-2 px-3 rounded-lg text-xs font-bold">🏥 診所看病掛號</button>
+        <button onclick="selectScene('mrt')" class="scene-btn bg-slate-100 text-slate-700 py-2 px-3 rounded-lg text-xs font-bold">🚇 捷運站問路儲值</button>
+      </div>
+    </div>
+
+    <div id="cardDisplay">
+      <!-- JS 渲染 -->
+    </div>
+  </div>
+
+  <script>
+    const scenes = {
+      boba: {
+        title: "任務場景一：台灣手搖飲店客製化點餐",
+        vocab: ["大杯 / 中杯", "微糖（三分糖）", "去冰 / 少冰", "加珍珠 / 椰果", "內用 / 外帶", "載具 / 統編"],
+        pragmatics: "台灣店員結帳時語速極快，常連續詢問「甜度冰塊？」、「要袋子嗎？」、「發票存載具嗎？」。若沒有手機條碼載具，外籍生可直接回答：「不用，印紙本發票就好，謝謝！」",
+        roleA: "【Student A：顧客】你想點一杯『大杯四季春茶加珍珠』，但你不喜歡太甜，也不要冰塊，而且你沒有帶環保袋，需要買一個購物袋。",
+        roleB: "【Student B：飲料店店員】先熱情招呼，確認飲料大小、甜度、冰塊，並主動詢問『要不要加購 2 元購物袋』以及『發票要不要存載具』。",
+        twist: "⚡ 突發狀況卡：店員告知『不好意思，今天的珍珠剛好賣完了，要換成椰果或波霸嗎？』請顧客臨場應變！"
+      },
+      cvs: {
+        title: "任務場景二：台灣便利商店（超商）結帳與微波",
+        vocab: ["微波加熱", "集點 / 會員", "刷卡 / 悠遊卡", "取貨（報末三碼）", "免洗餐具"],
+        pragmatics: "台灣超商結帳通常不主動提供免費塑膠袋與免洗筷，店員問「需要加熱嗎？」、「要筷子嗎？」時，禮貌回應「麻煩幫我加熱，要一雙筷子，謝謝」最為道地。",
+        roleA: "【Student A：顧客】你拿了一個便當和一瓶豆漿，你想用悠遊卡結帳，請店員幫便當加熱，並要一支吸管。",
+        roleB: "【Student B：超商店員】幫顧客結帳，詢問『便當要微波嗎？』、『有沒有會員？』、『發票存載具嗎？』並完成感應扣款。",
+        twist: "⚡ 突發狀況卡：悠遊卡餘額不足 15 元！顧客必須請店員順便『儲值 200 元』再結帳。"
+      },
+      clinic: {
+        title: "任務場景三：台灣社區診所掛號與看診",
+        vocab: ["掛號", "健保卡", "掛號費", "發燒 / 喉嚨痛", "過敏", "一天三次、飯後吃"],
+        pragmatics: "台灣看診採「先在櫃台插健保卡掛號 $\rightarrow$ 候診 $\rightarrow$ 診間問診 $\rightarrow$ 櫃台領藥」流程。初次就診需填寫初診單並確認藥物過敏史。",
+        roleA: "【Student A：外籍病患】你從昨天開始喉嚨痛、流鼻水，有一點發燒，但你對『盤尼西林（Penicillin）』過敏，請向醫師說明症狀。",
+        roleB: "【Student B：診所醫師】詢問病患哪裡不舒服、症狀持續幾天、有沒有藥物過敏，並叮囑『多喝溫開水、藥一天吃三次、飯後吃』。",
+        twist: "⚡ 突發狀況卡：病患忘記帶健保卡！請向櫃台詢問『自費看診多少錢？幾天內補卡可以退費？』"
+      },
+      mrt: {
+        title: "任務場景四：台北捷運站加值與轉乘問路",
+        vocab: ["加值（儲值）", "單程票", "轉乘", "紅線 / 藍線", "出口", "手扶梯"],
+        pragmatics: "台灣捷運系統嚴格禁止飲食（包含喝白開水與嚼口香糖），違者最高罰款 7,500 元，這是極重要的在地法規與文化提醒。",
+        roleA: "【Student A：迷路旅客】你在台北車站，想去『象山站』看台北 101，但不知道要搭哪一條線、往哪個方向，同時你想順便喝手上的咖啡。",
+        roleB: "【Student B：熱心台灣人】告訴旅客要搭『淡水信義線（紅線）往象山方向』，並禮貌提醒『進站刷卡後裡面不能喝咖啡喔！』",
+        twist: "⚡ 突發狀況卡：旅客到站後發現悠遊卡沒錢出不了閘門，請引導他去『補票處』處理。"
+      }
+    };
+
+    function selectScene(key) {
+      document.querySelectorAll('.scene-btn').forEach(btn => {
+        btn.classList.remove('bg-indigo-600', 'text-white');
+        btn.classList.add('bg-slate-100', 'text-slate-700');
+      });
+      event.target.classList.remove('bg-slate-100', 'text-slate-700');
+      event.target.classList.add('bg-indigo-600', 'text-white');
+      renderScene(key);
+    }
+
+    function renderScene(key) {
+      const s = scenes[key];
+      document.getElementById('cardDisplay').innerHTML = `
+        <div class="border-2 border-slate-800 rounded-2xl p-6 bg-slate-50 space-y-5">
+          <div class="flex justify-between items-center border-b border-slate-300 pb-3">
+            <h2 class="text-xl font-bold text-slate-900">${s.title}</h2>
+            <button onclick="window.print()" class="px-3 py-1 bg-slate-800 text-white text-xs rounded-lg">🖨️ 列印任務卡</button>
+          </div>
+
+          <div>
+            <div class="text-xs font-bold text-slate-500 uppercase mb-2">📌 台灣高頻實戰詞彙</div>
+            <div class="flex flex-wrap gap-2">
+              ${s.vocab.map(v => `<span class="bg-white border border-slate-300 px-3 py-1 rounded-full text-xs font-bold text-indigo-700">${v}</span>`).join('')}
+            </div>
+          </div>
+
+          <div class="bg-amber-50 border-l-4 border-amber-500 p-4 rounded-r-xl">
+            <div class="text-xs font-bold text-amber-900 mb-1">🇹🇼 台灣在地語用潛規則（Pragmatics Note）</div>
+            <p class="text-sm text-amber-950 leading-relaxed">${s.pragmatics}</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-white p-4 rounded-xl border border-blue-200 shadow-sm">
+              <div class="text-xs font-bold text-blue-600 mb-1">角色卡 A</div>
+              <p class="text-sm text-slate-800 leading-relaxed">${s.roleA}</p>
+            </div>
+            <div class="bg-white p-4 rounded-xl border border-emerald-200 shadow-sm">
+              <div class="text-xs font-bold text-emerald-600 mb-1">角色卡 B</div>
+              <p class="text-sm text-slate-800 leading-relaxed">${s.roleB}</p>
+            </div>
+          </div>
+
+          <div class="bg-rose-50 border border-rose-200 p-4 rounded-xl text-sm font-medium text-rose-900">
+            ${s.twist}
+          </div>
+        </div>
+      `;
+    }
+
+    renderScene('boba');
+  </script>
+</body>
+</html>
