@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" class="dark" style="color-scheme: dark;">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,30 +7,44 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Noto Sans TC', sans-serif; background-color: #f8fafc; }
-    .card-hover { transition: all 0.25s ease; }
-    .card-hover:hover { transform: translateY(-4px); box-shadow: 0 12px 24px -8px rgba(30, 58, 138, 0.15); }
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background-color: #0b1120;
+      color: #e2e8f0;
+    }
+    .card-hover {
+      transition: all 0.25s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-4px);
+      border-color: rgba(99, 102, 241, 0.6);
+      box-shadow: 0 14px 28px -10px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(99, 102, 241, 0.25);
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0f172a; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #475569; }
   </style>
 </head>
-<body class="text-slate-800 overflow-x-hidden">
+<body class="text-slate-200 overflow-x-hidden">
 
   <!-- ==================== 模式一：首頁總覽 ==================== -->
   <div id="homeView" class="min-h-screen flex flex-col">
-    <!-- 頂部導航列（無個人姓名與學號） -->
-    <header class="bg-gradient-to-r from-indigo-900 via-blue-900 to-slate-900 text-white py-12 px-6 shadow-md">
+    <!-- 頂部橫幅（無個人姓名與學號） -->
+    <header class="bg-gradient-to-br from-slate-950 via-indigo-950/80 to-slate-900 border-b border-slate-800/80 text-slate-100 py-12 px-6">
       <div class="max-w-6xl mx-auto">
         <div class="flex flex-wrap items-center gap-2 mb-3">
-          <span class="bg-indigo-500/30 border border-indigo-400/40 text-indigo-100 text-xs font-medium px-3 py-1 rounded-full">
+          <span class="bg-indigo-500/15 border border-indigo-400/30 text-indigo-300 text-xs font-medium px-3 py-1 rounded-full">
             TCSL Digital Pedagogy System
           </span>
-          <span class="bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-xs font-medium px-3 py-1 rounded-full">
+          <span class="bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-medium px-3 py-1 rounded-full">
             8 大模組完整串接
           </span>
         </div>
-        <h1 class="text-3xl md:text-4xl font-bold tracking-tight mb-3">
+        <h1 class="text-3xl md:text-4xl font-bold tracking-tight text-slate-50 mb-3">
           華語文教學 AI 智慧備課導航系統
         </h1>
-        <p class="text-slate-300 max-w-3xl text-sm md:text-base leading-relaxed">
+        <p class="text-slate-400 max-w-3xl text-sm md:text-base leading-relaxed">
           整合「語料分級分析 → 多媒體簡報生成 → 任務型互動工作單 → L2 漢字與偏誤診斷」的一站式數位備課平台，減輕華語教師備課負擔並精準對接第二語言習得需求。
         </p>
       </div>
@@ -43,10 +57,10 @@
           <button type="button" onclick="filterTools('all', this)" class="filter-btn bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm font-medium shadow-sm">
             全部工具 (8)
           </button>
-          <button type="button" onclick="filterTools('core', this)" class="filter-btn bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 px-4 py-2 rounded-lg text-sm font-medium">
+          <button type="button" onclick="filterTools('core', this)" class="filter-btn bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-700 px-4 py-2 rounded-lg text-sm font-medium">
             基礎必備模組 (5)
           </button>
-          <button type="button" onclick="filterTools('advanced', this)" class="filter-btn bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 px-4 py-2 rounded-lg text-sm font-medium">
+          <button type="button" onclick="filterTools('advanced', this)" class="filter-btn bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-700 px-4 py-2 rounded-lg text-sm font-medium">
             進階決勝自創 (3)
           </button>
         </div>
@@ -59,33 +73,33 @@
     </main>
 
     <!-- 匿名頁尾 -->
-    <footer class="bg-slate-900 text-slate-400 py-6 px-6 text-center text-xs border-t border-slate-800">
+    <footer class="bg-slate-950/90 text-slate-500 py-6 px-6 text-center text-xs border-t border-slate-800/80">
       <p>AI 輔助華語備課系統開發專題｜專為華語文教師設計的數位教學輔助工具集</p>
     </footer>
   </div>
 
   <!-- ==================== 模式二：同網頁工具工作區 ==================== -->
-  <div id="workspaceView" class="hidden h-screen flex flex-col bg-slate-100">
+  <div id="workspaceView" class="hidden h-screen flex flex-col bg-[#0b1120]">
     <!-- 固定頂部工具列 -->
-    <header class="h-14 shrink-0 bg-white border-b border-slate-200 px-3 md:px-4 flex items-center justify-between gap-2 shadow-sm z-10">
+    <header class="h-14 shrink-0 bg-slate-900 border-b border-slate-800 px-3 md:px-4 flex items-center justify-between gap-2 z-10">
       <div class="flex items-center gap-2 min-w-0">
-        <button type="button" onclick="goHome()" class="shrink-0 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition">
+        <button type="button" onclick="goHome()" class="shrink-0 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition">
           ← 返回總覽
         </button>
-        <button type="button" onclick="toggleSidebar()" class="hidden lg:inline-flex shrink-0 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium px-2.5 py-1.5 rounded-lg transition" title="顯示／隱藏側邊欄">
+        <button type="button" onclick="toggleSidebar()" class="hidden lg:inline-flex shrink-0 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium px-2.5 py-1.5 rounded-lg border border-slate-700 transition" title="顯示／隱藏側邊欄">
           ☰ 選單
         </button>
         <div class="hidden sm:flex items-center gap-2 min-w-0 pl-1">
           <span id="currentIcon" class="text-lg shrink-0"></span>
-          <span id="currentTitle" class="text-sm font-bold text-slate-900 truncate"></span>
-          <span id="currentBadge" class="hidden md:inline-block shrink-0 text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-600"></span>
+          <span id="currentTitle" class="text-sm font-bold text-slate-100 truncate"></span>
+          <span id="currentBadge" class="hidden md:inline-block shrink-0 text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700"></span>
         </div>
       </div>
 
       <div class="flex items-center gap-2 shrink-0">
         <!-- 手機／平板快速切換下拉選單 -->
-        <select id="mobileToolSelect" onchange="openTool(Number(this.value))" class="lg:hidden border border-slate-300 rounded-lg px-2 py-1.5 text-xs bg-white max-w-[160px]"></select>
-        <a id="openExternalBtn" href="#" target="_blank" rel="noopener noreferrer" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium px-3 py-1.5 rounded-lg transition" title="若工具無法在框內顯示或需要列印，可改用獨立視窗開啟">
+        <select id="mobileToolSelect" onchange="openTool(Number(this.value))" class="lg:hidden border border-slate-700 rounded-lg px-2 py-1.5 text-xs bg-slate-800 text-slate-200 max-w-[160px]"></select>
+        <a id="openExternalBtn" href="#" target="_blank" rel="noopener noreferrer" class="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-medium px-3 py-1.5 rounded-lg transition" title="若工具無法在框內顯示或需要列印，可改用獨立視窗開啟">
           ↗ 獨立開啟
         </a>
       </div>
@@ -93,48 +107,146 @@
 
     <!-- 主工作區：左側選單 + 右側工具內嵌區 -->
     <div class="flex-1 flex min-h-0 overflow-hidden">
-      <aside id="sidebar" class="hidden lg:flex lg:w-64 flex-col bg-white border-r border-slate-200 overflow-y-auto shrink-0 p-3 space-y-4">
+      <aside id="sidebar" class="hidden lg:flex lg:w-64 flex-col bg-slate-900/95 border-r border-slate-800 overflow-y-auto shrink-0 p-3 space-y-4">
         <div>
-          <div class="px-2 mb-1.5 text-[11px] font-bold text-slate-400 tracking-wider">基礎必備模組 (5)</div>
+          <div class="px-2 mb-1.5 text-[11px] font-bold text-slate-500 tracking-wider">基礎必備模組 (5)</div>
           <div id="sidebarCore" class="space-y-1"></div>
         </div>
         <div>
-          <div class="px-2 mb-1.5 text-[11px] font-bold text-slate-400 tracking-wider">進階決勝自創 (3)</div>
+          <div class="px-2 mb-1.5 text-[11px] font-bold text-slate-500 tracking-wider">進階決勝自創 (3)</div>
           <div id="sidebarAdvanced" class="space-y-1"></div>
         </div>
       </aside>
 
-      <main class="flex-1 relative bg-slate-50 min-w-0">
+      <main class="flex-1 relative bg-[#0b1120] min-w-0">
         <!-- 載入中提示 -->
-        <div id="frameLoader" class="hidden absolute inset-0 flex flex-col items-center justify-center bg-slate-50/95 z-10 px-6 text-center">
-          <div class="w-8 h-8 border-4 border-indigo-200 border-t-indigo-600 rounded-full animate-spin mb-3"></div>
-          <p class="text-sm font-medium text-slate-700">正在載入工具畫面…</p>
-          <p id="loaderNote" class="text-xs text-slate-500 mt-1 max-w-sm"></p>
+        <div id="frameLoader" class="hidden absolute inset-0 flex flex-col items-center justify-center bg-[#0b1120]/95 z-10 px-6 text-center">
+          <div class="w-8 h-8 border-4 border-slate-700 border-t-indigo-400 rounded-full animate-spin mb-3"></div>
+          <p class="text-sm font-medium text-slate-200">正在載入工具畫面…</p>
+          <p id="loaderNote" class="text-xs text-slate-400 mt-1 max-w-sm"></p>
         </div>
 
         <!-- 尚未設定 Streamlit 網址時的友善提示 -->
-        <div id="streamlitNotice" class="hidden absolute inset-0 flex items-center justify-center bg-slate-50 p-6">
-          <div class="max-w-md w-full bg-white border border-slate-200 rounded-2xl p-6 text-center shadow-sm">
+        <div id="streamlitNotice" class="hidden absolute inset-0 flex items-center justify-center bg-[#0b1120] p-6">
+          <div class="max-w-md w-full bg-slate-900 border border-slate-800 rounded-2xl p-6 text-center shadow-lg">
             <div class="text-4xl mb-3">📊</div>
-            <h2 class="text-lg font-bold text-slate-900 mb-2">尚未串接 Streamlit Cloud 網址</h2>
-            <p class="text-sm text-slate-600 leading-relaxed mb-4">
-              部署好 Python 工具後，請將 <code class="bg-slate-100 px-1.5 py-0.5 rounded text-xs">index.html</code> 裡的 <code class="bg-slate-100 px-1.5 py-0.5 rounded text-xs">STREAMLIT_URL</code> 換成你的 <code class="bg-slate-100 px-1.5 py-0.5 rounded text-xs">.streamlit.app</code> 網址，即可在此視窗內直接使用。
+            <h2 class="text-lg font-bold text-slate-100 mb-2">尚未串接 Streamlit Cloud 網址</h2>
+            <p class="text-sm text-slate-400 leading-relaxed mb-4">
+              部署好 Python 工具後，請將 <code class="bg-slate-800 text-indigo-300 px-1.5 py-0.5 rounded text-xs">index.html</code> 裡的 <code class="bg-slate-800 text-indigo-300 px-1.5 py-0.5 rounded text-xs">STREAMLIT_URL</code> 換成你的 <code class="bg-slate-800 text-indigo-300 px-1.5 py-0.5 rounded text-xs">.streamlit.app</code> 網址，即可在此視窗內直接使用。
             </p>
-            <button type="button" onclick="goHome()" class="bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold px-4 py-2 rounded-lg">
+            <button type="button" onclick="goHome()" class="bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold px-4 py-2 rounded-lg">
               ← 返回總覽
             </button>
           </div>
         </div>
 
         <!-- 內嵌工具視窗 -->
-        <iframe id="toolFrame" class="w-full h-full border-0 bg-white" title="華語備課工具視窗" allow="clipboard-write"></iframe>
+        <iframe id="toolFrame" class="w-full h-full border-0 bg-[#0b1120]" title="華語備課工具視窗" allow="clipboard-write"></iframe>
       </main>
     </div>
   </div>
 
   <script>
-    // ★ 若已部署 Streamlit Cloud，請將下方網址換成你的實際 .streamlit.app 網址 ★
-    const STREAMLIT_URL = "https://share.streamlit.io/";
+    const STREAMLIT_URL = "https://aaatest-zuztdn4boch76lxrqfhifj.streamlit.app/";
+
+    // 自動注入內嵌 HTML 工具的暗色系樣式（列印時自動恢復白底黑字）
+    const IFRAME_DARK_CSS = `
+      @media screen {
+        :root { color-scheme: dark; }
+        body, .bg-slate-50 {
+          background-color: #0b1120 !important;
+          color: #e2e8f0 !important;
+        }
+        .bg-white {
+          background-color: #151e2e !important;
+          color: #e2e8f0 !important;
+        }
+        .bg-slate-100 {
+          background-color: #1e293b !important;
+          color: #cbd5e1 !important;
+        }
+        .bg-slate-800 {
+          background-color: #334155 !important;
+        }
+        .bg-slate-900 {
+          background-color: #090e1a !important;
+        }
+        .border {
+          border-color: #334155 !important;
+        }
+        .border-slate-100, .border-slate-200, .border-slate-300 {
+          border-color: #283548 !important;
+        }
+        .border-slate-800 {
+          border-color: #475569 !important;
+        }
+        .bg-amber-50 {
+          background-color: rgba(245, 158, 11, 0.12) !important;
+        }
+        .bg-blue-50 {
+          background-color: rgba(59, 130, 246, 0.12) !important;
+        }
+        .bg-indigo-50, .bg-indigo-100 {
+          background-color: rgba(99, 102, 241, 0.16) !important;
+        }
+        .bg-emerald-50 {
+          background-color: rgba(16, 185, 129, 0.14) !important;
+        }
+        .bg-rose-50 {
+          background-color: rgba(244, 63, 94, 0.14) !important;
+        }
+        .border-amber-200 { border-color: rgba(245, 158, 11, 0.35) !important; }
+        .border-amber-500 { border-color: #d97706 !important; }
+        .border-blue-200 { border-color: rgba(59, 130, 246, 0.35) !important; }
+        .border-emerald-200 { border-color: rgba(16, 185, 129, 0.35) !important; }
+        .border-rose-200 { border-color: rgba(244, 63, 94, 0.35) !important; }
+        .border-indigo-600 { border-color: #6366f1 !important; }
+        .text-slate-900, .text-slate-800 { color: #f1f5f9 !important; }
+        .text-slate-700 { color: #cbd5e1 !important; }
+        .text-slate-600, .text-slate-500 { color: #94a3b8 !important; }
+        .text-slate-400 { color: #64748b !important; }
+        .text-indigo-600, .text-indigo-700, .text-indigo-800 { color: #a5b4fc !important; }
+        .text-blue-600, .text-blue-900 { color: #93c5fd !important; }
+        .text-emerald-600, .text-emerald-700, .text-emerald-800 { color: #6ee7b7 !important; }
+        .text-amber-600, .text-amber-700, .text-amber-800, .text-amber-900, .text-amber-950 { color: #fcd34d !important; }
+        .text-rose-600, .text-rose-900 { color: #fda4af !important; }
+        input:not([type="checkbox"]), select, textarea {
+          background-color: #0f172a !important;
+          color: #e2e8f0 !important;
+          border-color: #334155 !important;
+        }
+        textarea.text-emerald-300 {
+          background-color: #090e1a !important;
+          color: #6ee7b7 !important;
+        }
+        input::placeholder, textarea::placeholder {
+          color: #64748b !important;
+        }
+        input[type="checkbox"] {
+          accent-color: #6366f1;
+        }
+        .hover\\:bg-slate-100:hover, .hover\\:bg-slate-200:hover {
+          background-color: #334155 !important;
+        }
+        .hover\\:bg-amber-100:hover {
+          background-color: rgba(245, 158, 11, 0.24) !important;
+        }
+        .tianzige {
+          background-color: #0f172a !important;
+          border-color: #ef4444 !important;
+          color: #f1f5f9;
+        }
+        .tianzige::before, .tianzige::after {
+          border-color: rgba(248, 113, 113, 0.4) !important;
+        }
+        .tianzige.text-slate-300 { color: #64748b !important; }
+        .tianzige.text-slate-200 { color: #334155 !important; }
+        .tianzige.text-transparent { color: transparent !important; }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+      }
+    `;
 
     const tools = [
       {
@@ -240,12 +352,16 @@
 
       filtered.forEach(tool => {
         const isCore = tool.category === "core";
-        const badgeColor = isCore ? "bg-blue-50 text-blue-700 border-blue-200" : "bg-amber-50 text-amber-700 border-amber-200";
-        const platColor = tool.platform.includes("Python") ? "bg-rose-50 text-rose-700" : "bg-slate-100 text-slate-600";
+        const badgeColor = isCore
+          ? "bg-sky-500/15 text-sky-300 border-sky-500/30"
+          : "bg-amber-500/15 text-amber-300 border-amber-500/30";
+        const platColor = tool.platform.includes("Python")
+          ? "bg-rose-500/15 text-rose-300 border border-rose-500/25"
+          : "bg-slate-800 text-slate-300 border border-slate-700/80";
 
         grid.innerHTML += `
           <button type="button" onclick="openTool(${tool.id})"
-             class="card-hover text-left bg-white rounded-xl border border-slate-200 p-6 flex flex-col justify-between group cursor-pointer w-full">
+             class="card-hover text-left bg-slate-900/90 rounded-xl border border-slate-800 p-6 flex flex-col justify-between group cursor-pointer w-full">
             <div>
               <div class="flex items-center justify-between gap-2 mb-4">
                 <span class="text-xs font-semibold px-2.5 py-1 rounded-md border ${badgeColor}">
@@ -256,14 +372,14 @@
                 </span>
               </div>
               <div class="text-3xl mb-3">${tool.icon}</div>
-              <h2 class="text-lg font-bold text-slate-900 group-hover:text-indigo-600 transition-colors mb-2">
+              <h2 class="text-lg font-bold text-slate-100 group-hover:text-indigo-300 transition-colors mb-2">
                 ${tool.title}
               </h2>
-              <p class="text-sm text-slate-600 leading-relaxed mb-6">
+              <p class="text-sm text-slate-400 leading-relaxed mb-6">
                 ${tool.desc}
               </p>
             </div>
-            <div class="w-full pt-4 border-t border-slate-100 flex items-center justify-between text-sm font-semibold text-indigo-600">
+            <div class="w-full pt-4 border-t border-slate-800 flex items-center justify-between text-sm font-semibold text-indigo-400 group-hover:text-indigo-300">
               <span>開啟備課工具</span>
               <span class="group-hover:translate-x-1 transition-transform">→</span>
             </div>
@@ -285,7 +401,7 @@
         item.type = "button";
         item.dataset.toolId = tool.id;
         item.onclick = () => openTool(tool.id);
-        item.className = "sidebar-item w-full text-left flex items-start gap-2 px-2.5 py-2 rounded-lg text-xs font-medium text-slate-700 hover:bg-slate-100 transition";
+        item.className = "sidebar-item w-full text-left flex items-start gap-2 px-2.5 py-2 rounded-lg text-xs font-medium text-slate-300 hover:bg-slate-800 border border-transparent transition";
         item.innerHTML = `<span class="text-sm shrink-0">${tool.icon}</span><span class="leading-snug">${tool.title}</span>`;
         (tool.category === "core" ? coreBox : advBox).appendChild(item);
 
@@ -299,10 +415,10 @@
     function filterTools(type, btn) {
       document.querySelectorAll(".filter-btn").forEach(el => {
         el.classList.remove("bg-indigo-600", "text-white", "shadow-sm");
-        el.classList.add("bg-white", "text-slate-600", "border", "border-slate-200");
+        el.classList.add("bg-slate-900", "text-slate-300", "hover:bg-slate-800", "border", "border-slate-700");
       });
       if (btn) {
-        btn.classList.remove("bg-white", "text-slate-600", "border", "border-slate-200");
+        btn.classList.remove("bg-slate-900", "text-slate-300", "hover:bg-slate-800", "border", "border-slate-700");
         btn.classList.add("bg-indigo-600", "text-white", "shadow-sm");
       }
       renderTools(type);
@@ -355,11 +471,13 @@
 
       document.querySelectorAll(".sidebar-item").forEach(btn => {
         const active = Number(btn.dataset.toolId) === id;
-        btn.classList.toggle("bg-indigo-50", active);
-        btn.classList.toggle("text-indigo-700", active);
+        btn.classList.toggle("bg-indigo-500/20", active);
+        btn.classList.toggle("text-indigo-300", active);
+        btn.classList.toggle("border-indigo-500/35", active);
         btn.classList.toggle("font-bold", active);
-        btn.classList.toggle("text-slate-700", !active);
-        btn.classList.toggle("hover:bg-slate-100", !active);
+        btn.classList.toggle("text-slate-300", !active);
+        btn.classList.toggle("border-transparent", !active);
+        btn.classList.toggle("hover:bg-slate-800", !active);
       });
 
       const frame = document.getElementById("toolFrame");
@@ -384,7 +502,6 @@
 
       frame.src = tool.isStreamlit ? getEmbedUrl(tool.url) : tool.url;
 
-      // 避免跨網域載入延遲時轉圈畫面一直卡住
       loaderTimer = setTimeout(() => {
         if (currentToolId === id) loader.classList.add("hidden");
       }, 12000);
@@ -415,12 +532,21 @@
         const frame = document.getElementById("toolFrame");
         const doc = frame.contentDocument || frame.contentWindow.document;
         if (!doc) return;
-        // 自動隱藏原工具內建的「返回首頁」連結，避免重複按鈕或框中巢狀載入
+
+        // 自動注入暗色系樣式
+        if (!doc.getElementById("auto-dark-mode")) {
+          const style = doc.createElement("style");
+          style.id = "auto-dark-mode";
+          style.textContent = IFRAME_DARK_CSS;
+          doc.head.appendChild(style);
+        }
+
+        // 自動隱藏原工具內建的「返回首頁」連結
         doc.querySelectorAll('a[href="./index.html"], a[href="index.html"]').forEach(el => {
           el.style.display = "none";
         });
       } catch (e) {
-        // 跨網域（如 Streamlit Cloud）受瀏覽器安全政策限制無法修改內部 DOM，屬正常現象
+        // 跨網域（如 Streamlit Cloud）受瀏覽器安全政策限制無法注入樣式
       }
     });
 
